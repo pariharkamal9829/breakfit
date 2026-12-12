@@ -38,6 +38,17 @@ export interface BreakFitProduct {
     desc:  string
     image: string
   }
+  labReport?: {
+    product:     string
+    labId:       string
+    ulrNo:       string
+    testDate?:   string
+    testBy?:     string
+    reportDate?: string
+    labName?:    string
+    pdfPath?:    string
+    refNo?:      string
+  }
   shortDescription: string
   longDescription:  string
   nutritionFacts:   NutritionRow[]
