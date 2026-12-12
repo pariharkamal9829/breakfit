@@ -8,6 +8,7 @@ import { WAFloat } from "@/components/WAFloat"
 import { PageLoader } from "@/components/PageLoader"
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://breakfit.netlify.app'),
   title: {
     default: "BreakFit — Real Food, No Shortcuts",
     template: "%s | BreakFit",

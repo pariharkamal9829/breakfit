@@ -11,10 +11,6 @@ const nextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
-  // Optimize images
-  experimental: {
-    optimizeCss: true,
-  },
 }
 
 export default nextConfig
