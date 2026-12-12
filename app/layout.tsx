@@ -5,6 +5,7 @@ import { Toaster } from "sonner"
 import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
 import { WAFloat } from "@/components/WAFloat"
+import { PageLoader } from "@/components/PageLoader"
 
 export const metadata: Metadata = {
   title: {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | BreakFit",
   },
   description:
-    "Protein Beans ₹50 · Muesli ₹70 · Raw Honey ₹499. FSSAI certified Lic. 21526001001336. Handcrafted healthy snacks. Ships pan-India from Jodhpur, Rajasthan.",
+    "Protein Beans ₹50 · Muesli ₹70 · Raw Honey ₹499. FSSAI certified Lic. 21526001001336. Handcrafted healthy snacks. Ships pan-India from Mumbai, Maharashtra.",
   keywords: [
     "healthy snacks india",
     "protein beans india",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     "raw honey india",
     "FSSAI certified snacks",
     "breakfit",
-    "healthy food jodhpur",
+    "healthy food mumbai",
     "plant protein snack",
     "breakfast muesli india",
     "12.66g protein beans",
@@ -75,11 +76,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&family=Syne:wght@700;800&display=swap"
           rel="stylesheet"
         />
+        <link rel="preload" href="/images/break-fit-logo.png" as="image" />
+        <link rel="dns-prefetch" href="https://wa.me" />
       </head>
       <body>
-        <a href="#main-content" className="skip-link">Skip to content</a>
+        <PageLoader />
         <Header />
-        <main id="main-content" className="min-h-screen">
+        <main className="min-h-screen">
           {children}
         </main>
         <Footer />

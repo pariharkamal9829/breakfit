@@ -43,37 +43,40 @@ export default function Footer() {
       </div>
 
       {/* Main grid */}
-      <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-12 md:py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
 
           {/* Brand column */}
           <div className="sm:col-span-2 lg:col-span-1">
-            {/* Logo — same size as header (300×60px), glow filter */}
+            {/* Logo - proper height to show full grams text */}
             <Link href="/" className="inline-block mb-5 min-h-[44px]" aria-label="BreakFit home">
-              <div className="relative" style={{ width: "420px", height: "72px" }}>
+              <div className="relative w-[300px] h-[56px] sm:w-[320px] sm:h-[60px] lg:w-[360px] lg:h-[68px]">
                 <Image
                   src="/images/break-fit-logo.png"
                   alt="BreakFit"
                   fill
                   className="object-contain object-left"
-                  style={{ mixBlendMode: "screen", filter: "brightness(2.0) contrast(1.2)" }}
-                  sizes="420px"
+                  style={{ 
+                    mixBlendMode: "screen", 
+                    filter: "brightness(2.5) contrast(1.4) drop-shadow(0 0 8px rgba(57,255,20,0.3))"
+                  }}
+                  sizes="(max-width: 640px) 300px, (max-width: 1024px) 320px, 360px"
                 />
               </div>
             </Link>
             <p className="text-sm leading-relaxed mb-5 max-w-[280px]" style={{ color: "rgba(255,255,255,0.65)" }}>
               Handcrafted healthy snacks. No preservatives, no junk.
-              Shipped pan-India from Jodhpur, Rajasthan.
+              Shipped pan-India from Mumbai, Maharashtra.
             </p>
-            {/* FSSAI logo — 1.5× = 177×89px */}
-            <div className="inline-flex items-center px-3 py-2.5 rounded-xl"
+            {/* FSSAI logo - mobile optimized */}
+            <div className="inline-flex items-center px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-xl"
               style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}>
               <Image
                 src="/images/fssai-logo.png"
                 alt="FSSAI Certified — Lic. No. 21526001001336"
-                width={177}
-                height={89}
-                className="object-contain"
+                width={120}
+                height={60}
+                className="w-[100px] h-[50px] sm:w-[130px] sm:h-[65px] lg:w-[150px] lg:h-[76px] object-contain"
                 style={{ filter: "brightness(1.5)" }}
               />
             </div>
@@ -127,7 +130,7 @@ export default function Footer() {
               </li>
               <li>
                 <span className="text-sm flex items-center min-h-[36px]" style={{ color: "rgba(255,255,255,0.55)" }}>
-                  Jodhpur, Rajasthan, India
+                  Mumbai, Maharashtra, India
                 </span>
               </li>
             </ul>
@@ -150,7 +153,7 @@ export default function Footer() {
       <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style={{ color: "rgba(255,255,255,0.2)" }}>
           <p>&copy; {new Date().getFullYear()} BreakFit. All rights reserved.</p>
-          <p className="font-mono">FSSAI Lic. 21526001001336 &middot; Made in India</p>
+          <p className="font-mono text-center sm:text-right">FSSAI Lic. 21526001001336 &middot; Made in India</p>
         </div>
       </div>
 

@@ -45,18 +45,21 @@ export default function Header() {
             : "bg-black/70 backdrop-blur-md border-b border-white/5"
         }`}
       >
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 flex h-20 items-center justify-between gap-4">
+        <div className="max-w-[1200px] mx-auto px-4 md:px-6 flex h-16 md:h-20 items-center justify-between gap-3">
 
-          {/* Logo */}
-          <Link href="/" className="flex items-center flex-shrink-0 min-h-[44px]" aria-label="BreakFit home">
-            <div className="relative flex-shrink-0" style={{ width: "420px", height: "72px" }}>
+          {/* Logo - responsive sizes with proper padding to prevent cut-off */}
+          <Link href="/" className="flex items-center flex-shrink-0 min-h-[44px] py-2" aria-label="BreakFit home">
+            <div className="relative flex-shrink-0 w-[270px] h-[50px] sm:w-[300px] sm:h-[56px] md:w-[320px] md:h-[60px] lg:w-[380px] lg:h-[66px]">
               <Image
                 src="/images/break-fit-logo.png"
                 alt="BreakFit"
                 fill
                 className="object-contain object-left"
-                style={{ mixBlendMode: "screen", filter: "brightness(2.0) contrast(1.2)" }}
-                sizes="420px"
+                style={{ 
+                  mixBlendMode: "screen", 
+                  filter: "brightness(2.5) contrast(1.4) drop-shadow(0 0 8px rgba(57,255,20,0.4))"
+                }}
+                sizes="(max-width: 640px) 270px, (max-width: 768px) 300px, (max-width: 1024px) 320px, 380px"
                 priority
               />
             </div>
@@ -111,10 +114,10 @@ export default function Header() {
             </Link>
           </div>
 
-          {/* Mobile toggle */}
+          {/* Mobile toggle - proper sizing */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden w-11 h-11 flex items-center justify-center rounded-xl hover:bg-white/8 transition-colors text-white"
+            className="md:hidden w-10 h-10 sm:w-11 sm:h-11 flex-shrink-0 flex items-center justify-center rounded-xl hover:bg-white/8 transition-colors text-white"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -127,7 +130,7 @@ export default function Header() {
                 exit={{ opacity: 0, rotate: 90 }}
                 transition={{ duration: 0.15 }}
               >
-                {open ? <X size={22} /> : <Menu size={22} />}
+                {open ? <X size={20} /> : <Menu size={20} />}
               </motion.span>
             </AnimatePresence>
           </button>
@@ -155,14 +158,19 @@ export default function Header() {
               aria-label="Mobile navigation"
             >
               {/* Drawer header */}
-              <div className="flex items-center justify-between px-5 py-4 border-b border-white/8">
+              <div className="flex items-center justify-between px-4 py-4 border-b border-white/8">
                 <Link href="/" className="flex items-center gap-2" aria-label="BreakFit home" onClick={() => setOpen(false)}>
-                  <div className="relative w-28 h-9 flex-shrink-0">
+                  <div className="relative w-44 h-11 flex-shrink-0">
                     <Image src="/images/break-fit-logo.png" alt="BreakFit" fill
-                      className="object-contain object-left" style={{ mixBlendMode: "screen" }} sizes="112px" />
+                      className="object-contain object-left" 
+                      style={{ 
+                        mixBlendMode: "screen", 
+                        filter: "brightness(2.5) contrast(1.4) drop-shadow(0 0 6px rgba(57,255,20,0.3))"
+                      }} 
+                      sizes="176px" />
                   </div>
                 </Link>
-                <button onClick={() => setOpen(false)} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/8 transition-colors text-white/60" aria-label="Close menu">
+                <button onClick={() => setOpen(false)} className="w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-full hover:bg-white/8 transition-colors text-white/60" aria-label="Close menu">
                   <X size={18} />
                 </button>
               </div>

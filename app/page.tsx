@@ -220,6 +220,8 @@ const LAB_REPORTS = [
     labName:    "Varni Analytical LLP",
     pdfPath:    "/certs/quality-1.pdf",
     refNo:      "VAL/TC/2607270003",
+    qrLink:     "https://tracesam.varnianalyticallabs.in/RD?_=OTY2MDQ=",
+    qrImage:    "/qr-muesli-report.png",
     highlights: [
       { label: "Protein",      value: "15.51g/100g" },
       { label: "Trans Fat",    value: "ND (<0.05g)"  },
@@ -236,6 +238,8 @@ const LAB_REPORTS = [
     labName:    "Varni Analytical LLP",
     pdfPath:    "/certs/quality-2.pdf",
     refNo:      "VAL/TC/2607270004",
+    qrLink:     "https://tracesam.varnianalyticallabs.in/RD?_=OTY2MDU=",
+    qrImage:    "/qr-beans-report.png",
     highlights: [
       { label: "Protein",      value: "42.21g/100g" },
       { label: "Trans Fat",    value: "ND (<0.05g)"  },
@@ -250,21 +254,21 @@ export default function HomePage() {
     <div className="flex flex-col overflow-x-hidden" style={{ background: "#000000" }}>
 
       {/* ══ HERO ════════════════════════════════════════════ */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden" style={{ background: "#000000" }}>
+      <section className="relative min-h-[85vh] md:min-h-[90vh] flex items-center overflow-hidden" style={{ background: "#000000" }}>
         <div className="pointer-events-none absolute inset-0"
           style={{ background: "radial-gradient(ellipse 70% 60% at 65% 10%, rgba(57,255,20,0.06) 0%, transparent 65%)" }}
           aria-hidden="true" />
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-[52%_48%] gap-10 items-center min-h-[88vh] py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-[52%_48%] gap-8 md:gap-10 items-center min-h-[82vh] md:min-h-[88vh] py-12 md:py-16">
             <div>
               <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: E }}>
-                <span className="eyebrow mb-5 block">Handcrafted in India · FSSAI 21526001001336</span>
+                <span className="eyebrow mb-4 md:mb-5 block text-2xs md:text-xs">Handcrafted in India · FSSAI 21526001001336</span>
               </motion.div>
               <motion.h1
                 initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.08, ease: E }}
-                className="font-display font-extrabold text-white text-balance mb-5 leading-[0.95]"
-                style={{ fontSize: "clamp(3rem,8vw,6rem)", letterSpacing: "-0.04em" }}
+                className="font-display font-extrabold text-white text-balance mb-4 md:mb-5 leading-[0.95]"
+                style={{ fontSize: "clamp(2.5rem,10vw,6rem)", letterSpacing: "-0.04em" }}
               >
                 Real food.<br />
                 <span className="gradient-text">No shortcuts.</span>
@@ -272,7 +276,7 @@ export default function HomePage() {
               <motion.p
                 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.16, ease: E }}
-                className="text-lg leading-relaxed max-w-[460px] mb-8"
+                className="text-base md:text-lg leading-relaxed max-w-[460px] mb-6 md:mb-8"
                 style={{ color: "rgba(255,255,255,0.55)" }}
               >
                 Protein Beans 12.66g protein. Muesli zero added sugar. FSSAI certified, lab tested, ships pan-India.
@@ -280,10 +284,10 @@ export default function HomePage() {
               <motion.div
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.22, ease: E }}
-                className="flex flex-wrap gap-2 mb-9"
+                className="flex flex-wrap gap-2 mb-6 md:mb-9"
               >
                 {[{ l: "Protein Beans", p: "₹50" }, { l: "Muesli", p: "₹70" }, { l: "6-pack bundle", p: "from ₹280" }].map((c) => (
-                  <div key={c.l} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium"
+                  <div key={c.l} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 md:px-3 md:py-1.5 rounded-full text-xs md:text-sm font-medium"
                     style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.75)" }}>
                     {c.l} <span style={{ color: "#39FF14", fontWeight: 700 }}>{c.p}</span>
                   </div>
@@ -292,11 +296,11 @@ export default function HomePage() {
               <motion.div
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.28, ease: E }}
-                className="flex flex-wrap gap-3"
+                className="flex flex-col sm:flex-row flex-wrap gap-3"
               >
-                <Link href="/products" className="btn-neon text-sm">Shop Products <ArrowRight size={15} /></Link>
+                <Link href="/products" className="btn-neon text-sm justify-center sm:justify-start">Shop Products <ArrowRight size={15} /></Link>
                 <a href={`https://wa.me/918237619015?text=${encodeURIComponent("Hi BreakFit! I want to order")}`}
-                  target="_blank" rel="noopener noreferrer" className="btn-ghost text-sm">
+                  target="_blank" rel="noopener noreferrer" className="btn-ghost text-sm justify-center sm:justify-start">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                   </svg>
@@ -304,9 +308,9 @@ export default function HomePage() {
                 </a>
               </motion.div>
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.4, ease: E }}
-                className="flex flex-wrap gap-5 mt-9 pt-7" style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+                className="flex flex-wrap gap-4 md:gap-5 mt-6 md:mt-9 pt-5 md:pt-7" style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}>
                 {["FSSAI Certified", "Lab tested", "Free delivery ₹500+"].map((t) => (
-                  <span key={t} className="flex items-center gap-1.5 text-xs font-medium" style={{ color: "rgba(255,255,255,0.4)" }}>
+                  <span key={t} className="flex items-center gap-1.5 text-2xs md:text-xs font-medium" style={{ color: "rgba(255,255,255,0.4)" }}>
                     <Check size={11} style={{ color: "#39FF14" }} className="flex-shrink-0" aria-hidden="true" />{t}
                   </span>
                 ))}
@@ -314,17 +318,17 @@ export default function HomePage() {
             </div>
             <motion.div initial={{ opacity: 0, scale: 0.93 }} animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.2, ease: E }}
-              className="hidden lg:flex items-center justify-center">
-              <div className="relative w-full max-w-[400px] rounded-4xl overflow-hidden" style={{ aspectRatio: "4/5", background: "#0A0A0A" }}>
+              className="flex items-center justify-center mt-8 lg:mt-0">
+              <div className="relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[400px] rounded-3xl lg:rounded-4xl overflow-hidden" style={{ aspectRatio: "4/5", background: "#0A0A0A" }}>
                 <video src="/product_image/ad vide0.mp4" autoPlay loop muted playsInline
                   className="w-full h-full object-cover" aria-label="BreakFit product showcase" />
-                <div className="absolute top-5 left-5 glass-dark rounded-2xl px-4 py-2.5" style={{ animation: "float-badge 4s ease-in-out infinite" }}>
-                  <span className="text-2xs block" style={{ color: "rgba(255,255,255,0.5)" }}>Protein per pack</span>
-                  <span className="font-display font-extrabold text-lg" style={{ color: "#39FF14" }}>12.66g</span>
+                <div className="absolute top-3 left-3 md:top-5 md:left-5 glass-dark rounded-xl md:rounded-2xl px-3 py-2 md:px-4 md:py-2.5" style={{ animation: "float-badge 4s ease-in-out infinite" }}>
+                  <span className="text-3xs md:text-2xs block" style={{ color: "rgba(255,255,255,0.5)" }}>Protein per pack</span>
+                  <span className="font-display font-extrabold text-base md:text-lg" style={{ color: "#39FF14" }}>12.66g</span>
                 </div>
-                <div className="absolute bottom-6 right-5 glass-dark rounded-2xl px-4 py-2.5" style={{ animation: "float-badge 4s ease-in-out 1.5s infinite" }}>
-                  <span className="text-2xs block" style={{ color: "rgba(255,255,255,0.5)" }}>Added sugar</span>
-                  <span className="font-display font-extrabold text-lg" style={{ color: "#39FF14" }}>0g</span>
+                <div className="absolute bottom-4 right-3 md:bottom-6 md:right-5 glass-dark rounded-xl md:rounded-2xl px-3 py-2 md:px-4 md:py-2.5" style={{ animation: "float-badge 4s ease-in-out 1.5s infinite" }}>
+                  <span className="text-3xs md:text-2xs block" style={{ color: "rgba(255,255,255,0.5)" }}>Added sugar</span>
+                  <span className="font-display font-extrabold text-base md:text-lg" style={{ color: "#39FF14" }}>0g</span>
                 </div>
               </div>
             </motion.div>
@@ -469,7 +473,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══ LAB REPORTS ═════════════════════════════════════ */}
+      {/* ══ LAB REPORTS — QR SCANNERS ═══════════════════════ */}
       <section className="section-py" style={{ background: "#0A0A0A" }} aria-label="Lab test reports">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6">
           <Reveal className="text-center mb-12">
@@ -480,7 +484,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-3 text-sm max-w-xl mx-auto" style={{ color: "rgba(255,255,255,0.4)" }}>
               Every product tested by Varni Analytical LLP — ISO/IEC 17025:2017, NABL Accredited.
-              Download the full report below.
+              Scan the QR code to view full reports.
             </p>
           </Reveal>
 
@@ -515,35 +519,36 @@ export default function HomePage() {
                     ))}
                   </div>
 
-                  {/* Lab info + download */}
+                  {/* Lab info + QR code */}
                   <div className="px-6 py-5 flex items-center justify-between gap-4">
-                    <div>
+                    <div className="flex-1">
                       <p className="text-xs font-semibold text-white">{r.labName}</p>
-                      <p className="text-2xs" style={{ color: "rgba(255,255,255,0.35)" }}>
+                      <p className="text-2xs mb-3" style={{ color: "rgba(255,255,255,0.35)" }}>
                         ISO/IEC 17025:2017 · NABL Accredited
                       </p>
+                      <p className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
+                        Scan to view full report
+                      </p>
                     </div>
-                    <div className="flex gap-2">
-                      <a
-                        href={r.pdfPath}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-bold transition-colors min-h-[44px]"
-                        style={{ background: "rgba(57,255,20,0.1)", color: "#39FF14", border: "1px solid rgba(57,255,20,0.25)" }}
-                        aria-label={`View ${r.product} lab report`}
-                      >
-                        <FileText size={13} aria-hidden="true" /> View
-                      </a>
-                      <a
-                        href={r.pdfPath}
-                        download={`BreakFit-${r.product.replace(/\s/g,"-")}-Report.pdf`}
-                        className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-bold transition-colors min-h-[44px]"
-                        style={{ background: "#39FF14", color: "#000" }}
-                        aria-label={`Download ${r.product} lab report`}
-                      >
-                        <Download size={13} aria-hidden="true" /> Download
-                      </a>
-                    </div>
+                    <a 
+                      href={r.qrLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-shrink-0 group"
+                      aria-label={`View ${r.product} lab report`}
+                    >
+                      <div className="p-3 rounded-2xl bg-white transition-transform group-hover:scale-105">
+                        <div className="w-24 h-24 relative">
+                          <Image
+                            src={r.qrImage}
+                            alt={`QR code for ${r.product} lab report`}
+                            fill
+                            className="object-contain"
+                            sizes="96px"
+                          />
+                        </div>
+                      </div>
+                    </a>
                   </div>
                 </div>
               </Reveal>
