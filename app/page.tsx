@@ -4,10 +4,12 @@ import Image from "next/image"
 import Link from "next/link"
 import { motion, useInView, AnimatePresence } from "framer-motion"
 import { useRef, useEffect, useState } from "react"
-import { ArrowRight, Check, ShieldCheck, Truck, Leaf, Zap, Download, FileText } from "lucide-react"
+import { ArrowRight, Check, ShieldCheck, Truck, Leaf, Zap, Download, FileText, ShoppingCart } from "lucide-react"
 import { PRODUCTS } from "@/lib/products"
 import { Reveal } from "@/components/motion/Reveal"
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup"
+import { useCart } from "@/lib/cart-context"
+import { toast } from "sonner"
 
 const E = [0.16, 1, 0.3, 1] as const
 
@@ -42,8 +44,15 @@ function AnimatedStat({ value, label, index = 0 }: { value: string; label: strin
 // ── Product card with equal-aspect image + green wave hover ─
 function ProductCard({ product, index }: { product: (typeof PRODUCTS)[0]; index: number }) {
   const [hovered, setHovered] = useState(false)
+  const { addItem } = useCart()
   const front = product.images[0]
   const back  = product.images[1] ?? product.images[0]
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault()
+    addItem(product, 0, 1) // Add first variant (single pack) with quantity 1
+    toast.success(`Added ${product.name} to cart!`)
+  }
 
   return (
     <StaggerItem>
@@ -169,13 +178,21 @@ function ProductCard({ product, index }: { product: (typeof PRODUCTS)[0]; index:
                 {product.bundleQty}-pack: <strong style={{ color: "#39FF14" }}>₹{product.bundlePrice}</strong>
               </p>
             )}
-            <Link
-              href={`/products/${product.slug}`}
-              className="flex items-center justify-center w-full h-11 rounded-full font-bold text-sm transition-all"
-              style={{ background: "#39FF14", color: "#000" }}
-            >
-              View & Order
-            </Link>
+            <div className="flex gap-2">
+              <button
+                onClick={handleAddToCart}
+                className="flex-1 flex items-center justify-center gap-2 h-11 rounded-full font-bold text-xs md:text-sm transition-all hover:brightness-110"
+                style={{ background: "#39FF14", color: "#000" }}
+              >
+                <ShoppingCart size={16} />
+                Add
+              </button>
+              <Link href={`/products/${product.slug}`}
+                className="flex items-center justify-center h-11 px-4 rounded-full font-bold text-xs md:text-sm transition-all"
+                style={{ background: "rgba(57,255,20,0.1)", color: "#39FF14", border: "1px solid rgba(57,255,20,0.3)" }}>
+                View
+              </Link>
+            </div>
           </div>
         </div>
       </motion.article>
@@ -198,14 +215,14 @@ const TICKER = [
 
 const FEATURES = [
   { icon: ShieldCheck, label: "FSSAI Certified",   sub: "Lic. 21526001001336"   },
-  { icon: Leaf,        label: "No added sugar",     sub: "Muesli — 0g"          },
+  { icon: Leaf,        label: "High fiber",         sub: "Muesli — naturally rich"  },
   { icon: Zap,         label: "12.66g protein",     sub: "Per 30g beans pack"   },
-  { icon: Truck,       label: "Ships pan-India",    sub: "Jodhpur to your door" },
+  { icon: Truck,       label: "Ships pan-India",    sub: "Mumbai to your door" },
 ]
 
 const STATS = [
-  { value: "0g",    label: "Added sugar in every Muesli pack"    },
   { value: "12.66g",label: "Natural protein per 30g beans pack"  },
+  { value: "High",  label: "Dietary fiber in Muesli" },
   { value: "100%",  label: "Natural ingredients, zero shortcuts" },
 ]
 
@@ -279,14 +296,14 @@ export default function HomePage() {
                 className="text-base md:text-lg leading-relaxed max-w-[460px] mb-6 md:mb-8"
                 style={{ color: "rgba(255,255,255,0.55)" }}
               >
-                Protein Beans 12.66g protein. Muesli zero added sugar. FSSAI certified, lab tested, ships pan-India.
+                Protein Beans 12.66g protein. High fiber Muesli. FSSAI certified, lab tested, ships pan-India.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.22, ease: E }}
                 className="flex flex-wrap gap-2 mb-6 md:mb-9"
               >
-                {[{ l: "Protein Beans", p: "₹50" }, { l: "Muesli", p: "₹70" }, { l: "6-pack bundle", p: "from ₹280" }].map((c) => (
+                {[{ l: "Protein Beans", p: "₹50" }, { l: "Muesli", p: "₹70" }, { l: "10 pcs pack", p: "from ₹500" }].map((c) => (
                   <div key={c.l} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 md:px-3 md:py-1.5 rounded-full text-xs md:text-sm font-medium"
                     style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.75)" }}>
                     {c.l} <span style={{ color: "#39FF14", fontWeight: 700 }}>{c.p}</span>
@@ -323,12 +340,12 @@ export default function HomePage() {
                 <video src="/product_image/ad vide0.mp4" autoPlay loop muted playsInline
                   className="w-full h-full object-cover" aria-label="BreakFit product showcase" />
                 <div className="absolute top-3 left-3 md:top-5 md:left-5 glass-dark rounded-xl md:rounded-2xl px-3 py-2 md:px-4 md:py-2.5" style={{ animation: "float-badge 4s ease-in-out infinite" }}>
-                  <span className="text-3xs md:text-2xs block" style={{ color: "rgba(255,255,255,0.5)" }}>Protein per pack</span>
-                  <span className="font-display font-extrabold text-base md:text-lg" style={{ color: "#39FF14" }}>12.66g</span>
+                  <span className="text-3xs md:text-2xs block" style={{ color: "rgba(255,255,255,0.5)" }}>High fiber</span>
+                  <span className="font-display font-extrabold text-base md:text-lg" style={{ color: "#39FF14" }}>Muesli</span>
                 </div>
                 <div className="absolute bottom-4 right-3 md:bottom-6 md:right-5 glass-dark rounded-xl md:rounded-2xl px-3 py-2 md:px-4 md:py-2.5" style={{ animation: "float-badge 4s ease-in-out 1.5s infinite" }}>
-                  <span className="text-3xs md:text-2xs block" style={{ color: "rgba(255,255,255,0.5)" }}>Added sugar</span>
-                  <span className="font-display font-extrabold text-base md:text-lg" style={{ color: "#39FF14" }}>0g</span>
+                  <span className="text-3xs md:text-2xs block" style={{ color: "rgba(255,255,255,0.5)" }}>Protein (Beans)</span>
+                  <span className="font-display font-extrabold text-base md:text-lg" style={{ color: "#39FF14" }}>12.66g</span>
                 </div>
               </div>
             </motion.div>
@@ -416,7 +433,7 @@ export default function HomePage() {
               <span className="eyebrow mb-4 block">Featured — Free honey sachet included</span>
               <h2 className="font-display font-extrabold text-white text-balance mb-5"
                 style={{ fontSize: "clamp(1.75rem,3.5vw,2.75rem)" }}>
-                Breakfast Muesli<br /><span style={{ color: "#39FF14" }}>Zero added sugar.</span>
+                Breakfast Muesli<br /><span style={{ color: "#39FF14" }}>High fiber blend.</span>
               </h2>
               <ul className="space-y-3 mb-7">
                 {PRODUCTS[0].benefits.map((b) => (
@@ -429,9 +446,8 @@ export default function HomePage() {
               </ul>
               <div className="flex items-baseline gap-3 mb-2">
                 <span className="font-display font-extrabold text-4xl" style={{ color: "#39FF14" }}>₹70</span>
-                <span className="text-lg line-through" style={{ color: "rgba(255,255,255,0.3)" }}>₹90</span>
               </div>
-              <p className="text-sm mb-5" style={{ color: "rgba(255,255,255,0.4)" }}>6-pack bundle ₹400 · Free delivery above ₹500</p>
+              <p className="text-sm mb-5" style={{ color: "rgba(255,255,255,0.4)" }}>10 pcs pack ₹700 · Free delivery above ₹500</p>
               <Link href="/products/breakfast-muesli" className="btn-neon inline-flex">Order Muesli <ArrowRight size={15} /></Link>
             </Reveal>
           </div>
@@ -459,9 +475,8 @@ export default function HomePage() {
               </ul>
               <div className="flex items-baseline gap-3 mb-2">
                 <span className="font-display font-extrabold text-4xl" style={{ color: "#39FF14" }}>₹50</span>
-                <span className="text-lg line-through" style={{ color: "rgba(255,255,255,0.3)" }}>₹70</span>
               </div>
-              <p className="text-sm mb-5" style={{ color: "rgba(255,255,255,0.4)" }}>6-pack bundle ₹280 · Free delivery above ₹500</p>
+              <p className="text-sm mb-5" style={{ color: "rgba(255,255,255,0.4)" }}>10 pcs pack ₹500 · Free delivery above ₹500</p>
               <Link href="/products/protein-beans" className="btn-neon inline-flex">Order Protein Beans <ArrowRight size={15} /></Link>
             </Reveal>
             <Reveal className="order-1 lg:order-2">

@@ -1,16 +1,13 @@
-import type { Metadata } from "next"
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
-import { Check, Shield } from "lucide-react"
+import { Check, Shield, ShoppingCart } from "lucide-react"
 import { PRODUCTS } from "@/lib/products"
 import { Reveal } from "@/components/motion/Reveal"
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup"
-
-export const metadata: Metadata = {
-  title: "Shop All Products",
-  description:
-    "Protein Beans ₹50 · Muesli ₹70. FSSAI certified, lab tested. Bundle 6-pack from ₹280. Ships pan-India.",
-}
+import { useCart } from "@/lib/cart-context"
+import { toast } from "sonner"
 
 const LAB_REFS = [
   { 
@@ -28,6 +25,14 @@ const LAB_REFS = [
 ]
 
 export default function ProductsPage() {
+  const { addItem } = useCart()
+
+  const handleAddToCart = (productIndex: number) => {
+    const product = PRODUCTS[productIndex]
+    addItem(product, 0, 1) // Add first variant (single pack) with quantity 1
+    toast.success(`Added ${product.name} to cart!`)
+  }
+
   return (
     <div id="main-content" style={{ background: "#000000" }} className="min-h-screen">
 
@@ -122,11 +127,21 @@ export default function ProductsPage() {
                           {product.bundleQty}-pack: <strong style={{ color: "#39FF14" }}>₹{product.bundlePrice}</strong>
                         </p>
                       )}
-                      <Link href={`/products/${product.slug}`}
-                        className="flex items-center justify-center w-full h-11 rounded-full font-bold text-xs md:text-sm transition-all"
-                        style={{ background: "#39FF14", color: "#000" }}>
-                        View & Order
-                      </Link>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => handleAddToCart(PRODUCTS.indexOf(product))}
+                          className="flex-1 flex items-center justify-center gap-2 h-11 rounded-full font-bold text-xs md:text-sm transition-all hover:brightness-110"
+                          style={{ background: "#39FF14", color: "#000" }}
+                        >
+                          <ShoppingCart size={16} />
+                          Add
+                        </button>
+                        <Link href={`/products/${product.slug}`}
+                          className="flex items-center justify-center h-11 px-4 rounded-full font-bold text-xs md:text-sm transition-all"
+                          style={{ background: "rgba(57,255,20,0.1)", color: "#39FF14", border: "1px solid rgba(57,255,20,0.3)" }}>
+                          View
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </article>

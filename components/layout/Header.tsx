@@ -6,6 +6,7 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X, ShoppingBag } from "lucide-react"
+import { Cart } from "@/components/Cart"
 
 const NAV = [
   { href: "/",           label: "Home"       },
@@ -93,7 +94,7 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Desktop CTA */}
+          {/* Desktop CTA + Cart */}
           <div className="hidden md:flex items-center gap-3">
             <a
               href={`https://wa.me/918237619015?text=${encodeURIComponent("Hi BreakFit! I want to order")}`}
@@ -108,20 +109,23 @@ export default function Header() {
               </svg>
               WhatsApp
             </a>
+            <Cart />
             <Link href="/products" className="btn-neon text-sm gap-2">
               <ShoppingBag size={14} aria-hidden="true" />
               Order Now
             </Link>
           </div>
 
-          {/* Mobile toggle - proper sizing */}
-          <button
-            onClick={() => setOpen(!open)}
-            className="md:hidden w-10 h-10 sm:w-11 sm:h-11 flex-shrink-0 flex items-center justify-center rounded-xl hover:bg-white/8 transition-colors text-white"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-          >
+          {/* Mobile: Cart + Hamburger */}
+          <div className="flex md:hidden items-center gap-1">
+            <Cart />
+            <button
+              onClick={() => setOpen(!open)}
+              className="w-10 h-10 sm:w-11 sm:h-11 flex-shrink-0 flex items-center justify-center rounded-xl hover:bg-white/8 transition-colors text-white"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={open ? "x" : "menu"}
@@ -133,7 +137,8 @@ export default function Header() {
                 {open ? <X size={20} /> : <Menu size={20} />}
               </motion.span>
             </AnimatePresence>
-          </button>
+            </button>
+          </div>
         </div>
       </header>
 

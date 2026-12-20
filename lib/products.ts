@@ -66,16 +66,16 @@ export const PRODUCTS: BreakFitProduct[] = [
     id:            "bf-001",
     slug:          "breakfast-muesli",
     name:          "Breakfast Muesli",
-    tagline:       "Handcrafted oats. No added sugar.",
+    tagline:       "Handcrafted oats. High fiber.",
     category:      "muesli",
     price:         70,
-    originalPrice: 90,
-    bundlePrice:   400,
-    bundleQty:     6,
+    originalPrice: 70,
+    bundlePrice:   700,
+    bundleQty:     10,
     badge:         "Bestseller",
     images: [
-      "/product_image/museli/museli-front.png",   // no background — primary
-      "/product_image/museli/museli-back.png",    // no background — hover (back view)
+      "/product_image/museli/museli-front.png",
+      "/product_image/museli/museli-back.png",
       "/product_image/museli/museli-3.jpeg",
       "/product_image/museli/museli-4.jpeg",
       "/product_image/museli/museli-5.jpeg",
@@ -89,12 +89,10 @@ export const PRODUCTS: BreakFitProduct[] = [
     ],
     videoPath: "/product_image/ad vide0.mp4",
     variants: [
-      { label: "1 pack",   price: 70,  qty: 1,  sku: "BF-MSL-1",  inStock: true  },
-      { label: "6-pack",   price: 400, qty: 6,  sku: "BF-MSL-6",  inStock: true, savings: "Save ₹20" },
-      { label: "12-pack",  price: 780, qty: 12, sku: "BF-MSL-12", inStock: true, savings: "Save ₹60" },
+      { label: "1 pack",    price: 70,  qty: 1,  sku: "BF-MSL-1",  inStock: true  },
+      { label: "10 pcs",    price: 700, qty: 10, sku: "BF-MSL-10", inStock: true },
     ],
     benefits: [
-      "0g added sugar",
       "Whole rolled oats",
       "Almonds, walnuts & seeds",
       "High in dietary fibre",
@@ -106,8 +104,8 @@ export const PRODUCTS: BreakFitProduct[] = [
       desc: "Every Muesli order includes a free 8g pure honey sachet",
       image: "/product_image/museli/honey.jpeg",
     },
-    shortDescription: "50g handcrafted muesli. Whole oats, seeds, nuts & dried fruit. Zero added sugar. FREE honey sachet included.",
-    longDescription:  "Hand-blended in small batches from rolled oats, sunflower seeds, pumpkin seeds, flaxseeds, almonds, walnuts, and naturally dried fruits. No added sugar, no artificial flavours. 50g per pack. Best eaten with milk, curd, or warm water. FSSAI Lic. 21526001001336.",
+    shortDescription: "50g handcrafted muesli. Whole oats, seeds, nuts & dried fruit. FREE honey sachet included.",
+    longDescription:  "Hand-blended in small batches from rolled oats, sunflower seeds, pumpkin seeds, flaxseeds, almonds, walnuts, and naturally dried fruits. No artificial flavours. 50g per pack. Best eaten with milk, curd, or warm water. FSSAI Lic. 21526001001336.",
     nutritionFacts: [
       { nutrient: "Energy",             per100g: "462.5 kcal" },
       { nutrient: "Protein (N×6.25)",   per100g: "15.51 g"    },
@@ -147,13 +145,13 @@ export const PRODUCTS: BreakFitProduct[] = [
     tagline:       "12.66g protein. Zero trans-fat.",
     category:      "protein-beans",
     price:         50,
-    originalPrice: 70,
-    bundlePrice:   280,
-    bundleQty:     6,
+    originalPrice: 50,
+    bundlePrice:   500,
+    bundleQty:     10,
     badge:         "High Protein",
     images: [
-      "/product_image/protein-beans/proetin-beans-front.png",  // no background — primary
-      "/product_image/protein-beans/protein-beans-back.png",   // no background — back/hover
+      "/product_image/protein-beans/proetin-beans-front.png",
+      "/product_image/protein-beans/protein-beans-back.png",
       "/product_image/protein-beans/protein-beans-raw.jpeg",
       "/product_image/protein-beans/protein-beans-raw-1.jpeg",
       "/product_image/protein-beans/protein-beans-combo.jpeg",
@@ -167,9 +165,8 @@ export const PRODUCTS: BreakFitProduct[] = [
     ],
     videoPath: null,
     variants: [
-      { label: "1 pack",  price: 50,  qty: 1,  sku: "BF-PBN-1",  inStock: true  },
-      { label: "6-pack",  price: 280, qty: 6,  sku: "BF-PBN-6",  inStock: true, savings: "Save ₹20" },
-      { label: "12-pack", price: 540, qty: 12, sku: "BF-PBN-12", inStock: true, savings: "Save ₹60" },
+      { label: "1 pack",   price: 50,  qty: 1,  sku: "BF-PBN-1",  inStock: true  },
+      { label: "10 pcs",   price: 500, qty: 10, sku: "BF-PBN-10", inStock: true },
     ],
     benefits: [
       "12.66g protein per 30g pack",

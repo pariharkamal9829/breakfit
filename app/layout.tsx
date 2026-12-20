@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
 import { WAFloat } from "@/components/WAFloat"
 import { PageLoader } from "@/components/PageLoader"
+import { CartProvider } from "@/lib/cart-context"
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://breakfit.netlify.app'),
@@ -81,14 +82,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://wa.me" />
       </head>
       <body>
-        <PageLoader />
-        <Header />
-        <main className="min-h-screen">
-          {children}
-        </main>
-        <Footer />
-        <WAFloat />
-        <Toaster position="bottom-right" richColors />
+        <CartProvider>
+          <PageLoader />
+          <Header />
+          <main className="min-h-screen">
+            {children}
+          </main>
+          <Footer />
+          <WAFloat />
+          <Toaster position="bottom-right" richColors />
+        </CartProvider>
         <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       </body>
     </html>
