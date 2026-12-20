@@ -54,9 +54,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Clear any old cart data that might have wrong structure
     const version = localStorage.getItem("breakfit-cart-version")
-    if (version !== "v2") {
+    if (version !== "v3") {
       localStorage.removeItem("breakfit-cart")
-      localStorage.setItem("breakfit-cart-version", "v2")
+      localStorage.setItem("breakfit-cart-version", "v3")
       return
     }
     const saved = localStorage.getItem("breakfit-cart")
