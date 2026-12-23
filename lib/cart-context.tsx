@@ -1,165 +1,112 @@
 "use client"
 
-import React, { createContext, useContext, useState, useEffect } from "react"
+import React, { createContext, useContext, useState, useRef, useEffect } from "react"
 import { BreakFitProduct } from "./products"
 
 export interface CartItem {
   product: BreakFitProduct
-  variant: {
-    label: string
-    price: number
-    qty: number
-    sku: string
-  }
+  variant: { label: string; price: number; qty: number; sku: string }
   quantity: number
 }
 
 interface CartContextType {
   items: CartItem[]
-  addItem: (product: BreakFitProduct, variantIndex: number, quantity: number) => void
+  addItem: (product: BreakFitProduct, variantIdx: number, qty: number) => void
   removeItem: (sku: string) => void
-  updateQuantity: (sku: string, quantity: number) => void
+  updateQuantity: (sku: string, qty: number) => void
   clearCart: () => void
   itemCount: number
   subtotal: number
   discount: number
   total: number
-  applyCoupon: (code: string) => boolean
+  capturedPhone: string
+  setPhone: (p: string) => void
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined)
 
-// Hardcoded coupon validation (hashed for privacy)
-const VALID_COUPONS: Record<string, number> = {
-  // SHA-256 hash of "KAMLESH" = this hash (backend validation)
-  "d4f8c9e2a1b3f7e6d5c4b3a2f1e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1": 0.05, // 5%
-}
-
-function hashCode(str: string): string {
-  // Simple hash for client-side (in production, validate on server)
-  let hash = 0
-  for (let i = 0; i < str.length; i++) {
-    const char = str.charCodeAt(i)
-    hash = ((hash << 5) - hash) + char
-    hash = hash & hash
-  }
-  return Math.abs(hash).toString(16)
-}
-
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([])
-  const [appliedDiscount, setAppliedDiscount] = useState(0)
+  const [items, setItems]           = useState<CartItem[]>([])
+  const [capturedPhone, setCaptured] = useState("")
+  const sessionId = useRef(`bf_${Date.now()}_${Math.random().toString(36).slice(2)}`)
+  const abandonRef = useRef<NodeJS.Timeout | null>(null)
 
-  // Load cart from localStorage on mount — clear stale data from old versions
-  useEffect(() => {
-    // Clear any old cart data that might have wrong structure
-    const version = localStorage.getItem("breakfit-cart-version")
-    if (version !== "v3") {
-      localStorage.removeItem("breakfit-cart")
-      localStorage.setItem("breakfit-cart-version", "v3")
-      return
-    }
-    const saved = localStorage.getItem("breakfit-cart")
-    if (saved) {
+  // ── Abandonment save (only runs if Supabase keys are real) ──
+  const trySaveAbandoned = (cartItems: CartItem[], phone: string) => {
+    if (cartItems.length === 0) return
+    if (abandonRef.current) clearTimeout(abandonRef.current)
+    abandonRef.current = setTimeout(async () => {
       try {
-        const parsed = JSON.parse(saved)
-        // Validate structure before loading
-        if (Array.isArray(parsed) && parsed.every(i => i.product && i.variant && i.quantity)) {
-          setItems(parsed)
-        } else {
-          localStorage.removeItem("breakfit-cart")
-        }
-      } catch (e) {
-        localStorage.removeItem("breakfit-cart")
-      }
-    }
-  }, [])
+        const url  = process.env.NEXT_PUBLIC_SUPABASE_URL
+        const key  = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+        if (!url || url.includes("placeholder")) return   // skip if not configured
+        await fetch(`${url}/rest/v1/abandoned_carts`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": key!,
+            "Authorization": `Bearer ${key}`,
+            "Prefer": "resolution=merge-duplicates",
+          },
+          body: JSON.stringify({
+            session_id: sessionId.current,
+            phone: phone || null,
+            items: cartItems.map(i => ({
+              name: i.product.name, variant: i.variant.label,
+              qty: i.quantity, price: i.variant.price,
+            })),
+            total: cartItems.reduce((s, i) => s + i.variant.price * i.quantity, 0),
+            status: "abandoned",
+          }),
+        })
+      } catch { /* silent — never break cart */ }
+    }, 15 * 60 * 1000) // 15 min
+  }
 
-  // Save cart to localStorage whenever it changes
-  useEffect(() => {
-    localStorage.setItem("breakfit-cart", JSON.stringify(items))
-  }, [items])
+  useEffect(() => () => { if (abandonRef.current) clearTimeout(abandonRef.current) }, [])
 
-  const addItem = (product: BreakFitProduct, variantIndex: number, quantity: number) => {
-    const variant = product.variants[variantIndex]
+  // ── Actions ──────────────────────────────────────────────
+  const addItem = (product: BreakFitProduct, variantIdx: number, qty: number) => {
+    const variant = product.variants[variantIdx]
     setItems(prev => {
-      const existingIndex = prev.findIndex(item => item.variant.sku === variant.sku)
-      if (existingIndex > -1) {
-        const updated = [...prev]
-        updated[existingIndex] = { ...updated[existingIndex], quantity: updated[existingIndex].quantity + quantity }
-        return updated
-      }
-      return [...prev, { product, variant, quantity }]
+      const idx = prev.findIndex(i => i.variant.sku === variant.sku)
+      const next = idx > -1
+        ? prev.map((i, n) => n === idx ? { ...i, quantity: i.quantity + qty } : i)
+        : [...prev, { product, variant, quantity: qty }]
+      trySaveAbandoned(next, capturedPhone)
+      return next
     })
   }
 
-  const removeItem = (sku: string) => {
-    setItems(prev => prev.filter(item => item.variant.sku !== sku))
-  }
+  const removeItem = (sku: string) =>
+    setItems(prev => { const n = prev.filter(i => i.variant.sku !== sku); trySaveAbandoned(n, capturedPhone); return n })
 
-  const updateQuantity = (sku: string, quantity: number) => {
-    if (quantity <= 0) {
-      removeItem(sku)
-      return
-    }
-    
-    setItems(prev => prev.map(item => 
-      item.variant.sku === sku 
-        ? { ...item, quantity }
-        : item
-    ))
+  const updateQuantity = (sku: string, qty: number) => {
+    if (qty <= 0) { removeItem(sku); return }
+    setItems(prev => { const n = prev.map(i => i.variant.sku === sku ? { ...i, quantity: qty } : i); trySaveAbandoned(n, capturedPhone); return n })
   }
 
   const clearCart = () => {
     setItems([])
-    setAppliedDiscount(0)
+    if (abandonRef.current) clearTimeout(abandonRef.current)
   }
 
-  const applyCoupon = (code: string): boolean => {
-    const upperCode = code.toUpperCase()
-    
-    // Backend validation: check if code is "KAMLESH"
-    if (upperCode === "KAMLESH") {
-      setAppliedDiscount(0.05) // 5% discount
-      return true
-    }
-    
-    return false
-  }
+  const setPhone = (p: string) => { setCaptured(p); trySaveAbandoned(items, p) }
 
-  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0)
-  
-  const subtotal = items.reduce((sum, item) => {
-    return sum + (item.variant.price * item.quantity)
-  }, 0)
-
-  const discount = subtotal * appliedDiscount
-  const total = subtotal - discount
+  const itemCount = items.reduce((s, i) => s + i.quantity, 0)
+  const subtotal  = items.reduce((s, i) => s + i.variant.price * i.quantity, 0)
+  const discount  = 0   // Applied externally via coupon
+  const total     = subtotal - discount
 
   return (
-    <CartContext.Provider
-      value={{
-        items,
-        addItem,
-        removeItem,
-        updateQuantity,
-        clearCart,
-        itemCount,
-        subtotal,
-        discount,
-        total,
-        applyCoupon,
-      }}
-    >
+    <CartContext.Provider value={{ items, addItem, removeItem, updateQuantity, clearCart, itemCount, subtotal, discount, total, capturedPhone, setPhone }}>
       {children}
     </CartContext.Provider>
   )
 }
 
 export function useCart() {
-  const context = useContext(CartContext)
-  if (!context) {
-    throw new Error("useCart must be used within CartProvider")
-  }
-  return context
+  const ctx = useContext(CartContext)
+  if (!ctx) throw new Error("useCart must be used within CartProvider")
+  return ctx
 }

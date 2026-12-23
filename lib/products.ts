@@ -65,7 +65,7 @@ export const PRODUCTS: BreakFitProduct[] = [
   {
     id:            "bf-001",
     slug:          "breakfast-muesli",
-    name:          "Breakfast Muesli",
+    name:          "Crunchy Muesli",
     tagline:       "Handcrafted oats. High fiber.",
     category:      "muesli",
     price:         70,

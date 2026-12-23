@@ -10,6 +10,7 @@ import { Reveal } from "@/components/motion/Reveal"
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup"
 import { useCart } from "@/lib/cart-context"
 import { toast } from "sonner"
+import { ReviewsSection } from "@/components/Reviews"
 
 const E = [0.16, 1, 0.3, 1] as const
 
@@ -202,14 +203,14 @@ function ProductCard({ product, index }: { product: (typeof PRODUCTS)[0]; index:
 
 const TICKER = [
   "FSSAI Certified · Lic. 21526001001336",
-  "12.66g Protein per 30g pack",
-  "Zero added sugar in Muesli",
-  "Zero trans-fat · High fibre",
+  "12.66g Protein per 30g Beans pack",
+  "High fiber Muesli",
+  "Zero trans-fat",
   "Ships pan-India · 3–7 days",
   "Protein Beans ₹50/pack",
-  "Muesli ₹70/pack · FREE honey sachet",
-  "Bundle 6-pack: Muesli ₹400 · Beans ₹280",
-  "100% natural · No preservatives",
+  "Crunchy Muesli ₹70/pack · FREE honey sachet",
+  "Bundle 10-pack: Muesli ₹700 · Beans ₹500",
+  "100% natural",
   "Lab tested · Varni Analytical LLP",
 ]
 
@@ -454,8 +455,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══ AD BANNER — Protein Beans ═══════════════════════ */}
-      <section className="section-py" style={{ background: "#000000" }} aria-label="Protein Beans spotlight">
+      {/* ══ REVIEWS — between ad sections ══════════════════ */}
+      <ReviewsSection />
+
+      {/* ══ AD BANNER — Protein Beans ═══════════════════════ */}      <section className="section-py" style={{ background: "#000000" }} aria-label="Protein Beans spotlight">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <Reveal delay={0.1} className="order-2 lg:order-1">

@@ -1,0 +1,45 @@
+﻿{
+    "mcpServers":  {
+                       "playwright":  {
+                                          "command":  "npx",
+                                          "args":  [
+                                                       "-y",
+                                                       "@playwright/mcp@latest"
+                                                   ],
+                                          "env":  {
+                                                      "PLAYWRIGHT_HEADLESS":  "true"
+                                                  }
+                                      },
+                       "nextjs-devtools":  {
+                                               "command":  "npx",
+                                               "args":  [
+                                                            "-y",
+                                                            "@next/mcp@latest"
+                                                        ],
+                                               "env":  {
+                                                           "NEXT_MCP_PORT":  "3000"
+                                                       }
+                                           },
+                       "context7":  {
+                                        "command":  "npx",
+                                        "args":  [
+                                                     "-y",
+                                                     "@upstash/context7-mcp@latest"
+                                                 ],
+                                        "env":  {
+
+                                                }
+                                    },
+                       "filesystem":  {
+                                          "command":  "npx",
+                                          "args":  [
+                                                       "-y",
+                                                       "@modelcontextprotocol/server-filesystem",
+                                                       "c:\\\\Users\\\\parih\\\\OneDrive\\\\Desktop\\\\break fit\\\\breakfit"
+                                                   ],
+                                          "env":  {
+
+                                                  }
+                                      }
+                   }
+}

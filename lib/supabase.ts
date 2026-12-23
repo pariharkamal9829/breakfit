@@ -5,6 +5,21 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "placeholde
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
+export interface Review {
+  id: string
+  product_slug: string
+  reviewer_name: string
+  reviewer_city: string
+  rating: number
+  title: string
+  body: string
+  product_quality: number  // 1-5
+  delivery_rating: number  // 1-5
+  value_rating: number     // 1-5
+  status: "pending" | "approved" | "rejected"
+  created_at: string
+}
+
 export interface Product {
   id: string
   name: string

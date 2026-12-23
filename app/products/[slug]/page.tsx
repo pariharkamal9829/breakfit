@@ -12,6 +12,7 @@ import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup"
 import { ProductGallery } from "@/components/ProductGallery"
 import { useCart } from "@/lib/cart-context"
 import { toast } from "sonner"
+import { ReviewsSection } from "@/components/Reviews"
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -401,6 +402,9 @@ export default function ProductPage() {
           </p>
         </div>
       </section>
+
+      {/* ══ PRODUCT REVIEWS ══════════════════════════════════ */}
+      <ReviewsSection productSlug={product.slug} />
 
     </div>
   )
