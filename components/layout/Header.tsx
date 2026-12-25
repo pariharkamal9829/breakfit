@@ -25,9 +25,9 @@ const POLICIES = [
 const E = [0.16, 1, 0.3, 1] as const
 
 export default function Header() {
-  const [open, setOpen]       = useState(false)
+  const [open, setOpen]         = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const pathname              = usePathname()
+  const pathname                = usePathname()
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 20)
@@ -37,8 +37,24 @@ export default function Header() {
 
   useEffect(() => { setOpen(false) }, [pathname])
 
+  const MSGS = [
+    "🚚 Free delivery on orders ₹500+",
+    "✅ FSSAI Certified · Lic. 21526001001336",
+    "📦 COD available pan-India",
+    "🌿 100% natural · No preservatives",
+    "⚡ Ships in 1–2 days from Mumbai",
+  ]
+  const bar = [...MSGS, ...MSGS]
+
   return (
     <>
+      {/* Announcement bar */}
+      <div className="announcement-bar" role="marquee" aria-label="Store announcements">
+        <span className="announcement-track">
+          {bar.map((m, i) => <span key={i}>{m}&nbsp;&nbsp;·&nbsp;&nbsp;</span>)}
+        </span>
+      </div>
+
       <header
         className={`sticky top-0 z-50 w-full transition-all duration-300 ${
           scrolled

@@ -144,3 +144,57 @@
 /* Swiper */
 .swiper-pagination-bullet-active { background:#39FF14 !important; }
 .swiper-button-next::after,.swiper-button-prev::after { font-size:1rem !important; color:#39FF14; }
+
+/* ── Announcement bar ───────────────────────────────────── */
+.announcement-bar {
+  background: #39FF14;
+  color: #000;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 7px 16px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.announcement-track {
+  display: inline-flex;
+  gap: 60px;
+  animation: announce 24s linear infinite;
+}
+.announcement-track:hover { animation-play-state: paused; }
+@keyframes announce {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Smooth entrance animations ─────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ATC button feedback */
+@keyframes atcPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.94); }
+  70%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.atc-pop { animation: atcPop 0.35s cubic-bezier(0.4,0,0.2,1); }
+
+/* ── Product card hover ──────────────────────────────────── */
+.product-card-img-front  { transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+.product-card-img-back   { opacity: 0; position: absolute; inset: 0; transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.4,0,0.2,1); transform: scale(1.04); }
+.product-card:hover .product-card-img-front { opacity: 0; }
+.product-card:hover .product-card-img-back  { opacity: 1; transform: scale(1); }
+.product-card { transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s ease; }
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }

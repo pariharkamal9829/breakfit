@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { motion, useInView, AnimatePresence } from "framer-motion"
 import { useRef, useEffect, useState } from "react"
-import { ArrowRight, Check, ShieldCheck, Truck, Leaf, Zap, Download, FileText, ShoppingCart } from "lucide-react"
+import { ArrowRight, Check, ShieldCheck, Truck, Leaf, Zap, FileText, ShoppingCart } from "lucide-react"
 import { PRODUCTS } from "@/lib/products"
 import { Reveal } from "@/components/motion/Reveal"
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup"
@@ -42,165 +42,112 @@ function AnimatedStat({ value, label, index = 0 }: { value: string; label: strin
   )
 }
 
-// ── Product card with equal-aspect image + green wave hover ─
+// ── Product card — Shopify-style with CSS hover + ATC feedback ─
 function ProductCard({ product, index }: { product: (typeof PRODUCTS)[0]; index: number }) {
-  const [hovered, setHovered] = useState(false)
+  const [atcState, setAtcState] = useState<"idle"|"adding"|"added">("idle")
   const { addItem } = useCart()
-  const front = product.images[0]
-  const back  = product.images[1] ?? product.images[0]
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: "-60px" })
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault()
-    addItem(product, 0, 1) // Add first variant (single pack) with quantity 1
-    toast.success(`Added ${product.name} to cart!`)
+    if (atcState !== "idle") return
+    setAtcState("adding")
+    addItem(product, 0, 1)
+    setTimeout(() => setAtcState("added"), 300)
+    setTimeout(() => setAtcState("idle"), 1800)
+    toast.success(`${product.name} added to cart!`)
   }
 
   return (
-    <StaggerItem>
-      <motion.article
-        whileHover={{ y: -6 }}
-        transition={{ duration: 0.3, ease: E }}
-        onHoverStart={() => setHovered(true)}
-        onHoverEnd={() => setHovered(false)}
-        className="group flex flex-col h-full rounded-3xl overflow-hidden transition-all duration-300"
-        style={{ background: "#111111", border: "1px solid #222222" }}
-      >
-        {/* Image — fixed aspect, both images same size */}
-        <Link
-          href={`/products/${product.slug}`}
-          className="relative overflow-hidden block"
-          aria-label={`View ${product.name}`}
-          style={{ aspectRatio: "1 / 1", background: "transparent" }}
-        >
-          {/* Front image */}
-          <AnimatePresence initial={false}>
-            {!hovered && (
-              <motion.div
-                key="front"
-                initial={{ opacity: 0, y: 0 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.45, ease: E }}
-                className="absolute inset-0 flex items-center justify-center"
-              >
-                <Image
-                  src={front}
-                  alt={product.name}
-                  fill
-                  sizes="(max-width:1024px) 50vw, 50vw"
-                  className="object-contain p-6"
-                  priority={index === 0}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Back image — slides up with green wave */}
-          <AnimatePresence initial={false}>
-            {hovered && (
-              <motion.div
-                key="back"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.5, ease: E }}
-                className="absolute inset-0 flex items-center justify-center"
-              >
-                {/* Green wave at bottom */}
-                <motion.div
-                  initial={{ scaleY: 0, originY: 1 }}
-                  animate={{ scaleY: 1 }}
-                  exit={{ scaleY: 0 }}
-                  transition={{ duration: 0.4, ease: E }}
-                  className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none"
-                  style={{
-                    background: "linear-gradient(to top, rgba(57,255,20,0.08) 0%, transparent 100%)",
-                    borderBottom: "1px solid rgba(57,255,20,0.15)",
-                  }}
-                  aria-hidden="true"
-                />
-                <Image
-                  src={back}
-                  alt={`${product.name} — back view`}
-                  fill
-                  sizes="(max-width:1024px) 50vw, 50vw"
-                  className="object-contain p-6"
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Badges */}
-          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-2xs font-bold tracking-wider z-10"
-            style={{ background: "#39FF14", color: "#000" }}>
-            {product.badge}
+    <motion.article
+      ref={ref}
+      initial={{ opacity: 0, y: 32 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.55, delay: index * 0.1, ease: [0.16,1,0.3,1] }}
+      className="product-card group flex flex-col h-full rounded-3xl overflow-hidden"
+      style={{ background: "#111111", border: "1px solid #222222" }}
+    >
+      {/* Image */}
+      <Link href={`/products/${product.slug}`} className="relative overflow-hidden block"
+        aria-label={`View ${product.name}`} style={{ aspectRatio: "1/1", background: "transparent" }}>
+        <Image src={product.images[0]} alt={product.name} fill sizes="(max-width:1024px) 50vw, 50vw"
+          className="product-card-img-front object-contain p-6" priority={index === 0} />
+        {product.images[1] && (
+          <Image src={product.images[1]} alt={`${product.name} — back`} fill sizes="(max-width:1024px) 50vw, 50vw"
+            className="product-card-img-back object-contain p-6" />
+        )}
+        {/* Badge */}
+        <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-2xs font-bold tracking-wider z-10"
+          style={{ background: "#39FF14", color: "#000" }}>{product.badge}</div>
+        {product.freeGift && (
+          <div className="absolute bottom-3 left-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-2xs font-semibold z-10"
+            style={{ background: "rgba(57,255,20,0.12)", border: "1px solid rgba(57,255,20,0.3)", color: "#39FF14" }}>
+            🍯 {product.freeGift.label} included
           </div>
-          {product.freeGift && (
-            <div className="absolute bottom-3 left-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-2xs font-semibold z-10"
-              style={{ background: "rgba(57,255,20,0.12)", border: "1px solid rgba(57,255,20,0.3)", color: "#39FF14" }}>
-              🍯 {product.freeGift.label} included
-            </div>
-          )}
-        </Link>
+        )}
+      </Link>
 
-        {/* Body */}
-        <div className="flex flex-col flex-1 p-4 md:p-5 gap-3">
-          <div>
-            <Link href={`/products/${product.slug}`}>
-              <h3 className="font-display font-bold text-base md:text-xl text-white leading-tight mb-1 hover:text-neon transition-colors">
-                {product.name}
-              </h3>
-            </Link>
-            <p className="text-xs md:text-sm line-clamp-1" style={{ color: "rgba(255,255,255,0.4)" }}>
-              {product.tagline}
+      {/* Body */}
+      <div className="flex flex-col flex-1 p-4 md:p-5 gap-3">
+        <div>
+          <Link href={`/products/${product.slug}`}>
+            <h3 className="font-display font-bold text-base md:text-xl text-white leading-tight mb-1 hover:text-neon transition-colors">
+              {product.name}
+            </h3>
+          </Link>
+          <p className="text-xs md:text-sm line-clamp-1" style={{ color: "rgba(255,255,255,0.4)" }}>{product.tagline}</p>
+        </div>
+
+        <ul className="hidden md:block space-y-1.5">
+          {product.benefits.slice(0,3).map((b) => (
+            <li key={b} className="flex items-center gap-2 text-xs" style={{ color: "rgba(255,255,255,0.55)" }}>
+              <Check size={10} style={{ color: "#39FF14" }} className="flex-shrink-0" />{b}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto pt-3" style={{ borderTop: "1px solid #222222" }}>
+          <div className="flex items-baseline gap-2 mb-2">
+            <span className="font-display font-extrabold text-xl md:text-2xl" style={{ color: "#39FF14" }}>₹{product.price}</span>
+          </div>
+          {product.bundlePrice && (
+            <p className="text-2xs mb-2 hidden md:block" style={{ color: "rgba(255,255,255,0.35)" }}>
+              {product.bundleQty}-pack: <strong style={{ color: "#39FF14" }}>₹{product.bundlePrice}</strong>
             </p>
-          </div>
-
-          <ul className="hidden md:block space-y-1.5">
-            {product.benefits.slice(0, 3).map((b) => (
-              <li key={b} className="flex items-center gap-2 text-xs" style={{ color: "rgba(255,255,255,0.55)" }}>
-                <Check size={10} style={{ color: "#39FF14" }} className="flex-shrink-0" aria-hidden="true" />
-                {b}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-auto pt-3" style={{ borderTop: "1px solid #222222" }}>
-            <div className="flex items-baseline gap-2 mb-1">
-              <span className="font-display font-extrabold text-xl md:text-2xl" style={{ color: "#39FF14" }}>
-                ₹{product.price}
-              </span>
-              <span className="text-xs md:text-sm line-through" style={{ color: "rgba(255,255,255,0.3)" }}>
-                ₹{product.originalPrice}
-              </span>
-            </div>
-            {product.bundlePrice && (
-              <p className="text-xs mb-2" style={{ color: "rgba(255,255,255,0.35)" }}>
-                {product.bundleQty}-pack: <strong style={{ color: "#39FF14" }}>₹{product.bundlePrice}</strong>
-              </p>
-            )}
-            <div className="flex gap-2">
-              <button
-                onClick={handleAddToCart}
-                className="flex-1 flex items-center justify-center gap-2 h-11 rounded-full font-bold text-xs md:text-sm transition-all hover:brightness-110"
-                style={{ background: "#39FF14", color: "#000" }}
-              >
-                <ShoppingCart size={16} />
-                Add
-              </button>
-              <Link href={`/products/${product.slug}`}
-                className="flex items-center justify-center h-11 px-4 rounded-full font-bold text-xs md:text-sm transition-all"
-                style={{ background: "rgba(57,255,20,0.1)", color: "#39FF14", border: "1px solid rgba(57,255,20,0.3)" }}>
-                View
-              </Link>
-            </div>
+          )}
+          <div className="flex gap-2">
+            {/* Add to Cart with feedback animation */}
+            <button
+              onClick={handleAddToCart}
+              className={`flex-1 flex items-center justify-center gap-2 h-11 rounded-full font-bold text-xs md:text-sm transition-all ${atcState === "added" ? "atc-pop" : ""}`}
+              style={{
+                background: atcState === "added" ? "#000" : "#39FF14",
+                color: atcState === "added" ? "#39FF14" : "#000",
+                border: atcState === "added" ? "1.5px solid #39FF14" : "none",
+                transform: "none",
+              }}
+            >
+              {atcState === "adding" ? (
+                <svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              ) : atcState === "added" ? (
+                <><Check size={14} />Added!</>
+              ) : (
+                <><ShoppingCart size={14} />Add</>
+              )}
+            </button>
+            <Link href={`/products/${product.slug}`}
+              className="flex items-center justify-center h-11 px-4 rounded-full font-bold text-xs md:text-sm transition-all"
+              style={{ background: "rgba(57,255,20,0.1)", color: "#39FF14", border: "1px solid rgba(57,255,20,0.3)" }}>
+              View
+            </Link>
           </div>
         </div>
-      </motion.article>
-    </StaggerItem>
+      </div>
+    </motion.article>
   )
 }
-
+        {/* Image — fixed aspect, both images same size */}
 const TICKER = [
   "FSSAI Certified · Lic. 21526001001336",
   "12.66g Protein per 30g Beans pack",
@@ -393,11 +340,11 @@ export default function HomePage() {
             </h2>
           </Reveal>
           {/* Always 2 columns — mobile and desktop */}
-          <StaggerGroup className="grid grid-cols-2 gap-4 md:gap-8 max-w-3xl mx-auto">
+          <div className="grid grid-cols-2 gap-4 md:gap-8 max-w-3xl mx-auto">
             {PRODUCTS.map((product, i) => (
               <ProductCard key={product.id} product={product} index={i} />
             ))}
-          </StaggerGroup>
+          </div>
         </div>
       </section>
 

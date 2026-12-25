@@ -10,16 +10,7 @@
                                                       "PLAYWRIGHT_HEADLESS":  "true"
                                                   }
                                       },
-                       "nextjs-devtools":  {
-                                               "command":  "npx",
-                                               "args":  [
-                                                            "-y",
-                                                            "@next/mcp@latest"
-                                                        ],
-                                               "env":  {
-                                                           "NEXT_MCP_PORT":  "3000"
-                                                       }
-                                           },
+                                
                        "context7":  {
                                         "command":  "npx",
                                         "args":  [
